@@ -1,30 +1,49 @@
 <img src="branding/tadiran_homebridge.png" width="500px">
 
-
 # homebridge-tadiran-ac-extended
 
-This plugin is an extended version of homebridge-tadiran-ac by nitaybz that supports additional models.
+This repository is a maintained fork of [nitaybz/homebridge-tadiran-ac](https://github.com/nitaybz/homebridge-tadiran-ac). The original plugin remains the upstream source of truth; this fork exists to document and preserve the Tadiran-specific extensions that were added here.
 
 [![Downloads](https://img.shields.io/npm/dt/homebridge-tadiran-ac.svg?color=critical)](https://www.npmjs.com/package/homebridge-tadiran-ac-extended)
 [![Version](https://img.shields.io/npm/v/homebridge-tadiran-ac-extended)](https://www.npmjs.com/package/homebridge-tadiran-ac-extended)<br>
-<!-- [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins) [![Homebridge Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/yguuVAX)<br>
-[![certified-hoobs-plugin](https://badgen.net/badge/HOOBS/Certified/yellow)](https://plugins.hoobs.org?ref=10876) [![hoobs-support](https://badgen.net/badge/HOOBS/Support/yellow)](https://support.hoobs.org?ref=10876) -->
 
+[Homebridge](https://github.com/homebridge/homebridge) plugin for Tadiran AC units controlled through the Tuya local protocol.
 
-[Homebridge](https://github.com/nfarina/homebridge) plugin for Tadiran AC units controlled by the Tuya
+## 30-Second Overview
 
-#### Supported:
+- This is a fork, not a rewrite.
+- The plugin exposes Tadiran AC units in HomeKit through Homebridge.
+- The current fork history focuses on Apollo, Sfera, and silent/turbo behavior tweaks.
+- The repo stays intentionally small and hardware-specific.
 
-Tadiran Apollo
-<br><img src="branding/apollo.gif" width="160px">
+## Fork Status
 
-Tadiran Sfera
-<br><img src="branding/sfera.jpg" width="160px">
+### Why this fork exists
 
-Tadiran - Mini Central
-<br><img src="branding/device.jpg" width="160px">
+The upstream plugin is still the canonical project. This fork is useful because it preserves Tadiran-specific work in one place and makes the supported configurations easier to understand from the README alone.
 
-Integration is known to work both with Tadiran app and Tuya Smart app, but will probably work with and Tuya clone apps.
+### What changed relative to upstream
+
+- Tadiran Apollo support work was added in the fork history.
+- Tadiran Sfera support is documented here as a supported configuration.
+- Silent and turbo behavior on Apollo received follow-up tuning in recent commits.
+- Configuration and setup notes were updated to be easier to follow.
+
+### Should this stay pinned?
+
+This fork should stay public and available, but it should only stay pinned if you want Homebridge or home automation to be one of the stronger signals on your profile. If the goal is to show breadth across several repos, this is better kept public than spotlighted.
+
+## Supported Models
+
+The README documents the configurations that are relevant to this fork:
+
+- Tadiran Apollo
+- Tadiran Sfera
+- Tadiran Mini Central
+
+Integration has been reported with the Tadiran app and the Tuya Smart app. Other Tuya-compatible apps may work, but that has not been verified here.
+
+## Install and Configure
 
 ### Requirements
 
@@ -32,95 +51,107 @@ Integration is known to work both with Tadiran app and Tuya Smart app, but will 
 <img src="https://img.shields.io/badge/homebridge-%3E%3D0.4.4-brightgreen"> &nbsp;
 <img src="https://img.shields.io/badge/iOS-%3E%3D11.0.0-brightgreen">
 
+Check your versions with:
 
-check with: `node -v` & `homebridge -V` and update if needed
+```sh
+node -v
+homebridge -V
+```
 
+### Install
 
-### Fan speeds & "AUTO" speed
+If you use the published package:
 
-Available fan speeds are: AUTO, LOW, MIDDLE, HIGH.
- Since HomeKit control over fan speed is with a slider between 0-100, the plugin converts the steps you have in the Tadiran app to values between 1 to 100, when 100 is highest and 1 is auto. setting fan speed to zero will shut off the device
+```sh
+npm install -g homebridge-tadiran-ac-extended
+```
 
+If you are testing this repository locally, follow the usual Homebridge plugin install flow for a git checkout.
 
-### Finding your device ID and local key
+### Configure
 
-#### Tuya IoT developer portal
+Add the plugin to your Homebridge config with the device details that Tuya exposes:
 
-The easiest way to find your local key is with the Tuya Developer portal.
-If you have previously configured the built in Tuya cloud integration, or
-localtuya, you probably already have a developer account with the Tuya app
-linked.  Note that you need to use Tuya's own branded "Tuya Smart" or
-"SmartLife" apps to access devices through the developer portal.  For most
-devices, your device will work identically with those apps as it does with
-your manufacturer's branded app, but there are a few devices where that is
-not the case and you will need to decide whether you are willing to potentially
-lose access to some functionality (such as mapping for some vacuum cleaners).
+- Device ID
+- Local key
+- IP address
+- Optional debug flag for troubleshooting
 
-If you log on to your Developer Portal account, under Cloud you should
-be able to get a list of your devices, which contains the "Device ID".
-If you don't see them, check your server is set correctly at the top
-of the page.  Make a note of the Device IDs for all your devices, then
-select Cloud on the side bar again and go to the API Explorer.
+The repo includes `config-sample.json` and `config.schema.json` to show the expected shape.
 
-Under "Devices Management", select the "Query Device Details in Bulk"
-function, and enter your Device IDs, separated by commas.
-In the results you should see your local_key.
+## Fan Speeds and `AUTO`
 
-The IP address you should be able to get from your router.  Using a
-command line Tuya client like tuyaapi/cli or
-[tinytuya](https://github.com/jasonacox/tinytuya) you may also be able
-to scan your network for Tuya devices to find the IP address and also automate
-the above process of connecting to the portal and getting the local key.
+Available fan speeds are `AUTO`, `LOW`, `MIDDLE`, and `HIGH`.
 
-#### Finding device ids and local keys with tinytuya
+HomeKit exposes fan speed as a slider between `0` and `100`, so the plugin maps the Tadiran steps into that range. `100` is the highest fan speed, `1` is `AUTO`, and `0` powers the device off.
 
-You can use this component's underlying library [tinytuya](https://github.com/jasonacox/tinytuya) to scan for devices in your network and find the required information about them. In particular, you need to use this procedure to obtain the `node_id` value required to connect to hub-dependent devices.
+## Finding Your Device ID and Local Key
 
-Before running tinytuya's wizard you need to gather your API credentials so head to [Tuya's Developer Portal](https://iot.tuya.com) -> Cloud -> Development -> Open project and make a note of:
+### Tuya IoT Developer Portal
 
-- Access ID/Client ID
-- Access Secret/Client Secret
+The easiest way to find your local key is through the Tuya Developer Portal. If you have already used the built-in Tuya cloud integration or `localtuya`, you may already have the right account and device data.
 
-Next, go to the "Devices" tab and note your device id (any of them will work). Also note your region (eg. "Central Europe Data Center") in the combobox at the top right of the page.
+For most devices, the steps are:
 
-Then, open a terminal in your HA machine and run:
+1. Open the Tuya Developer Portal.
+2. Go to Cloud and list your devices.
+3. Copy the Device ID values.
+4. Use the API Explorer and query device details in bulk.
+5. Read the `local_key` from the results.
+
+Your device IP address usually comes from your router. A local Tuya client such as `tinytuya` can sometimes help discover it.
+
+### Finding Device IDs and Local Keys with `tinytuya`
+
+`tinytuya` can scan the network and help find devices that support local control. If your device is hub-dependent, you may also need the `node_id` value.
+
+Before running the wizard, gather these values from the Tuya Developer Portal:
+
+- Access ID / Client ID
+- Access Secret / Client Secret
+- Device ID
+- Region
+
+Then run:
 
 ```sh
 python -m tinytuya wizard
 ```
 
-Answer the following:
+## Issues and Debugging
 
-- Enter API Key from tuya.com: your "Access ID/Client ID"
-- Enter API Secret from tuya.com: your "Access Secret/Client Secret"
-- Enter any Device ID currently registered in Tuya App (used to pull full list) or 'scan' to scan for one: your device id
-- Enter Your Region: your datacenter's region
-- Download DP Name mappings? (Y/n): Y
-- Poll local devices? (Y/n): Y
+If something is not working, open an issue in this repository and include the Homebridge logs, the Tadiran model, and the exact config snippet you are using.
 
-If your device supports local connections and is in the same network as the machine that tinytuya is installed on, this should find it and report its IP address.
+If you want extra diagnostics, add `"debug": true` to your config.
 
-In the `devices.json` file you will find the device id and device local key.
+### Troubleshooting Matrix
 
-### Issues & Debug
-If you experience any issues with the plugins please refer to the [Issues](https://github.com/nitaybz/homebridge-tadiran-ac/issues) tab or [Tadiran-AC Discord channel](https://discord.gg/yguuVAX) and check if your issue is already described there, if it doesn't, please create a new issue with as much detailed information as you can give (logs are crucial).<br>
+| Symptom | Likely cause | What to check |
+| --- | --- | --- |
+| Plugin does not appear in Homebridge | Install did not complete or Homebridge was not restarted | Re-run the install command, then restart Homebridge and confirm the plugin name in the config |
+| Device shows up but does not respond | Device ID, local key, or IP address is incorrect | Re-check the Tuya values and confirm the device is on the same network |
+| Fan speed or mode is missing | The device model is not one of the supported Tadiran configurations | Compare the model against the supported list above before opening an issue |
+| Logs show pairing or authorization errors | Debugging is too limited or the local key is stale | Enable `"debug": true` and refresh the Tuya credentials from the portal |
 
-if you want to even speed up the process, you can add `"debug": true` to your config, which will give me more details on the logs and speed up fixing the issue.
+## Recent Improvements
 
-<br>
+- Clarified that this repository is a fork of the upstream plugin.
+- Updated the repository metadata so links point back to this GitHub repo.
+- Tightened the README around the actual Tadiran models and setup flow.
+- Added issue templates and a lightweight lint workflow for maintainers.
+- Kept the original upstream credits and donation links intact.
 
-## Support homebridge-tadiran-ac
+## Support
 
-**homebridge-tadiran-ac** is a free plugin under the GNU license. it was developed as a contribution to the homebridge/hoobs community with lots of love and thoughts.
-Creating and maintaining Homebridge plugins consume a lot of time and effort and if you would like to share your appreciation, feel free to "Star" or donate. 
+`homebridge-tadiran-ac` is a free plugin under the MIT license and was originally developed by nitaybz for the Homebridge and HOOBS communities.
 
 <a target="blank" href="https://www.paypal.me/nitaybz"><img src="https://img.shields.io/badge/PayPal-Donate-blue.svg?logo=paypal"/></a><br>
 <a target="blank" href="https://www.patreon.com/nitaybz"><img src="https://img.shields.io/badge/PATREON-Become a patron-red.svg?logo=patreon"/></a><br>
 <a target="blank" href="https://ko-fi.com/nitaybz"><img src="https://img.shields.io/badge/Ko--Fi-Buy%20me%20a%20coffee-29abe0.svg?logo=ko-fi"/></a>
 
-
 ## Credits
 
-CodeTheWeb - Original tuya repo
-Amoo-Miki  - Tuya plugin core
-Rayan Khan  - Tuya plugin improvements
+- CodeTheWeb - Original tuya repo
+- Amoo-Miki - Tuya plugin core
+- Rayan Khan - Tuya plugin improvements
+- nitaybz - Upstream `homebridge-tadiran-ac`

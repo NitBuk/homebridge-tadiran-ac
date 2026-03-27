@@ -5,14 +5,14 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ShayShahar/homebridge-tadiran-ac.git"
+    "url": "git+https://github.com/NitBuk/homebridge-tadiran-ac.git"
   },
   "author": "Shay Shahar",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ShayShahar/homebridge-tadiran-ac//issues"
+    "url": "https://github.com/NitBuk/homebridge-tadiran-ac/issues"
   },
-  "homepage": "https://github.com/ShayShahar/homebridge-tadiran-ac/#readme",
+  "homepage": "https://github.com/NitBuk/homebridge-tadiran-ac#readme",
   "dependencies": {
     "async": "^3.1.0"
   },

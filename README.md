@@ -9,6 +9,8 @@ This repository is a maintained fork of [nitaybz/homebridge-tadiran-ac](https://
 
 [Homebridge](https://github.com/homebridge/homebridge) plugin for Tadiran AC units controlled through the Tuya local protocol.
 
+This is a focused hardware integration fork rather than a broad platform project. It is useful as a public repo because it shows careful maintenance of a real-world integration, explicit upstream attribution, and practical debugging documentation for a narrowly scoped plugin.
+
 ## 30-Second Overview
 
 - This is a fork, not a rewrite.
@@ -32,6 +34,13 @@ The upstream plugin is still the canonical project. This fork is useful because 
 ### Should this stay pinned?
 
 This fork should stay public and available, but it should only stay pinned if you want Homebridge or home automation to be one of the stronger signals on your profile. If the goal is to show breadth across several repos, this is better kept public than spotlighted.
+
+## What This Fork Demonstrates
+
+- Maintaining and documenting a fork without overstating authorship.
+- Working with an existing Node.js plugin codebase and Homebridge conventions.
+- Translating hardware-specific quirks into clearer installation and troubleshooting notes.
+- Keeping a small utility repo usable with lightweight linting and issue templates.
 
 ## Supported Models
 
@@ -78,6 +87,25 @@ Add the plugin to your Homebridge config with the device details that Tuya expos
 - Optional debug flag for troubleshooting
 
 The repo includes `config-sample.json` and `config.schema.json` to show the expected shape.
+
+## Project Structure
+
+- `index.js` registers the plugin with Homebridge.
+- `lib/` contains the accessory and Tuya communication logic.
+- `config.schema.json` defines the Homebridge UI configuration schema.
+- `config-sample.json` shows a minimal config example.
+- `branding/` contains the README images for supported Tadiran hardware.
+
+## Developer Workflow
+
+Use the lightweight maintainer checks when editing the fork:
+
+```sh
+npm install
+npm test
+```
+
+`npm test` runs the ESLint-based sanity check that backs the CI workflow.
 
 ## Fan Speeds and `AUTO`
 
@@ -132,6 +160,12 @@ If you want extra diagnostics, add `"debug": true` to your config.
 | Device shows up but does not respond | Device ID, local key, or IP address is incorrect | Re-check the Tuya values and confirm the device is on the same network |
 | Fan speed or mode is missing | The device model is not one of the supported Tadiran configurations | Compare the model against the supported list above before opening an issue |
 | Logs show pairing or authorization errors | Debugging is too limited or the local key is stale | Enable `"debug": true` and refresh the Tuya credentials from the portal |
+
+## Limitations
+
+- This fork is only documented for the Tadiran configurations listed above.
+- The upstream plugin remains the best reference for broader maintenance history.
+- Hardware behavior can vary by Tuya firmware and regional app setup, so not every Tadiran-branded unit is guaranteed to behave the same way.
 
 ## Recent Improvements
 

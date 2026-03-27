@@ -120,15 +120,25 @@ python -m tinytuya wizard
 
 ## Issues and Debugging
 
-If something is not working, open an issue in this repository and include the Homebridge logs and the Tadiran model you are using.
+If something is not working, open an issue in this repository and include the Homebridge logs, the Tadiran model, and the exact config snippet you are using.
 
 If you want extra diagnostics, add `"debug": true` to your config.
+
+### Troubleshooting Matrix
+
+| Symptom | Likely cause | What to check |
+| --- | --- | --- |
+| Plugin does not appear in Homebridge | Install did not complete or Homebridge was not restarted | Re-run the install command, then restart Homebridge and confirm the plugin name in the config |
+| Device shows up but does not respond | Device ID, local key, or IP address is incorrect | Re-check the Tuya values and confirm the device is on the same network |
+| Fan speed or mode is missing | The device model is not one of the supported Tadiran configurations | Compare the model against the supported list above before opening an issue |
+| Logs show pairing or authorization errors | Debugging is too limited or the local key is stale | Enable `"debug": true` and refresh the Tuya credentials from the portal |
 
 ## Recent Improvements
 
 - Clarified that this repository is a fork of the upstream plugin.
 - Updated the repository metadata so links point back to this GitHub repo.
 - Tightened the README around the actual Tadiran models and setup flow.
+- Added issue templates and a lightweight lint workflow for maintainers.
 - Kept the original upstream credits and donation links intact.
 
 ## Support

@@ -16,4 +16,3 @@ Explain the problem or workflow gap.
 ## Suggested approach
 
 If you have an idea for how this could work, include it here.
-

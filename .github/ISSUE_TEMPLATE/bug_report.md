@@ -27,4 +27,3 @@ Share the relevant plugin config snippet, with secrets removed.
 ## What I expected
 
 Describe the expected behavior.
-
